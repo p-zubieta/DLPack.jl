@@ -108,7 +108,7 @@ following the DLPack protocol. Returns a Python tensor that shares the data with
 The resulting tensor will have all dimensions reversed with respect
 to the Julia array.
 """
-function DLPack.share(A::StridedArray, from_dlpack::PythonCall.Py)
+function DLPack.share(A::AbstractArray, from_dlpack::PythonCall.Py)
     capsule = DLPack.share(A)
     tensor = capsule.tensor
     tensor_ptr = pointer_from_objref(tensor)
